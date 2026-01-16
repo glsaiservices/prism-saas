@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title><%= title %> | PRISM</title>
+    <script src="https://js.stripe.com/v3/"></script>
+    <style>
+        :root {
+            --primary: #0066FF;
+            --primary-dark: #0052D4;
+            --secondary: #7B61FF;
+            --accent: #00D4AA;
+            --dark: #1A1A2E;
+            --light: #F8FAFC;
+            --gray: #64748B;
+        }
+        
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; background: #f8fafc; color: var(--dark); }
+        .container { max-width: 1200px; margin: 0 auto; padding: 0 2rem; }
+        
+        /* Navigation */
+        .navbar {
+            background: white;
+            border-bottom: 1px solid #e2e8f0;
+            padding: 1.5rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        .nav-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: var(--primary);
+            text-decoration: none;
+        }
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            align-items: center;
+        }
+        .nav-link {
+            color: var(--gray);
+            text-decoration: none;
+            font-weight: 500;
+        }
+        .nav-link:hover {
+            color: var(--primary);
+        }
+        
+        /* Buttons */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0.75rem 1.75rem;
+            border-radius: 10px;
+            font-weight: 600;
+            text-decoration: none;
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        .btn-primary {
+            background: var(--primary);
+            color: white;
+        }
+        .btn-primary:hover {
+            background: var(--primary-dark);
+            transform: translateY(-2px);
+        }
+        .btn-secondary {
+            background: white;
+            color: var(--primary);
+            border: 2px solid var(--primary);
+        }
+        
+        /* Pricing Header */
+        .pricing-header {
+            text-align: center;
+            padding: 100px 0 60px;
+        }
+        .pricing-header h1 {
+            font-size: 3rem;
+            font-weight: 800;
+            margin-bottom: 1rem;
+        }
+        .pricing-header p {
+            font-size: 1.25rem;
+            color: var(--gray);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        
+        /* Pricing Grid */
+        .pricing-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            margin: 3rem 0 100px;
+        }
+        .pricing-card {
+            background: white;
+            border-radius: 16px;
+            padding: 2.5rem 2rem;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+            border: 2px solid transparent;
+            transition: all 0.3s;
+            position: relative;
+        }
+        .pricing-card.popular {
+            border-color: var(--primary);
+            transform: scale(1.05);
+        }
+        .popular-badge {
+            position: absolute;
+            top: -12px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: var(--primary);
+            color: white;
+            padding: 0.5rem 1.5rem;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+        .plan-name {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+        }
+        .price {
+            font-size: 3rem;
+            font-weight: 800;
+            margin: 1rem 0;
+            color: var(--dark);
+        }
+        .price span {
+            font-size: 1rem;
+            color: var(--gray);
+        }
+        .features {
+            list-style: none;
+            margin: 2rem 0;
+        }
+        .features li {
+            padding: 0.5rem 0;
+            color: var(--dark);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        .features li::before {
+            content: '✓';
+            color: var(--accent);
+            font-weight: bold;
+        }
+        .plan-button {
+            width: 100%;
+            margin-top: 1.5rem;
+        }
+        
+        /* Footer */
+        footer {
+            background: var(--dark);
+            color: white;
+            padding: 60px 0 30px;
+            margin-top: 100px;
+        }
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 3rem;
+        }
+        .footer-section h4 {
+            font-size: 1rem;
+            margin-bottom: 1.5rem;
+            text-transform: uppercase;
+        }
+        .footer-section a {
+            display: block;
+            color: rgba(255,255,255,0.7);
+            text-decoration: none;
+            margin-bottom: 0.75rem;
+        }
+        .footer-bottom {
+            text-align: center;
+            margin-top: 3rem;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            color: rgba(255,255,255,0.5);
+        }
+        
+        @media (max-width: 768px) {
+            .pricing-grid { grid-template-columns: 1fr; }
+            .pricing-card.popular { transform: none; }
+            .nav-links { display: none; }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="nav-content">
+                <a href="/" class="logo">PRISM</a>
+                <div class="nav-links">
+                    <a href="/" class="nav-link">Home</a>
+                    <a href="/dashboard" class="nav-link">Dashboard</a>
+                    <a href="/pricing" class="nav-link">Pricing</a>
+                    <a href="/api/docs" class="nav-link">API</a>
+                    <a href="/contact" class="nav-link">Contact</a>
+                </div>
+                <a href="/dashboard" class="btn btn-secondary">Try Free</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Pricing Header -->
+    <div class="pricing-header">
+        <div class="container">
+            <h1>Simple, Transparent Pricing</h1>
+            <p>Choose the perfect plan for your business. All plans include a 14-day free trial. No credit card required.</p>
+        </div>
+    </div>
+
+    <!-- Pricing Grid -->
+    <div class="container">
+        <div class="pricing-grid" id="pricingPlans">
+            <!-- Plans will be loaded by JavaScript -->
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h4>PRISM</h4>
+                    <p style="color: rgba(255,255,255,0.7); margin-bottom: 1rem;">AI-Powered Business Intelligence Platform</p>
+                    <a href="mailto:<%= contactEmail %>">📧 <%= contactEmail %></a>
+                </div>
+                <div class="footer-section">
+                    <h4>Product</h4>
+                    <a href="/dashboard">Dashboard</a>
+                    <a href="/api/docs">API Documentation</a>
+                    <a href="/pricing">Pricing</a>
+                    <a href="#">Features</a>
+                </div>
+                <div class="footer-section">
+                    <h4>Company</h4>
+                    <a href="/contact">Contact</a>
+                    <a href="#">About</a>
+                    <a href="#">Blog</a>
+                    <a href="#">Careers</a>
+                </div>
+                <div class="footer-section">
+                    <h4>Legal</h4>
+                    <a href="#">Privacy</a>
+                    <a href="#">Terms</a>
+                    <a href="#">Security</a>
+                    <a href="#">GDPR</a>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2024 PRISM. All rights reserved.</p>
+                <p style="margin-top: 0.5rem;">
+                    <a href="/legal/privacy" style="color: rgba(255,255,255,0.7); margin: 0 0.5rem; text-decoration: none;">Privacy Policy</a> |
+                    <a href="/legal/terms" style="color: rgba(255,255,255,0.7); margin: 0 0.5rem; text-decoration: none;">Terms of Service</a> |
+                    <a href="/legal/security" style="color: rgba(255,255,255,0.7); margin: 0 0.5rem; text-decoration: none;">Security</a> |
+                    <a href="/legal/gdpr" style="color: rgba(255,255,255,0.7); margin: 0 0.5rem; text-decoration: none;">GDPR</a>
+                </p>
+            </div>
+
+        </div>
+    </footer>
+
+    <script>
+        const stripe = Stripe('<%= stripePublicKey %>');
+        
+        // Load plans from API
+        async function loadPlans() {
+            try {
+                const response = await fetch('/api/plans');
+                const data = await response.json();
+                
+                if (data.success) {
+                    displayPlans(data.plans);
+                }
+            } catch (error) {
+                console.error('Failed to load plans:', error);
+                displayFallbackPlans();
+            }
+        }
+        
+        function displayPlans(plans) {
+            const container = document.getElementById('pricingPlans');
+            container.innerHTML = '';
+            
+            Object.entries(plans).forEach(([key, plan]) => {
+                const card = document.createElement('div');
+                card.className = `pricing-card ${plan.popular ? 'popular' : ''}`;
+                
+                if (plan.popular) {
+                    card.innerHTML += `<div class="popular-badge">MOST POPULAR</div>`;
+                }
+                
+                card.innerHTML += `
+                    <h3 class="plan-name">${plan.name}</h3>
+                    <div class="price">
+                        $${plan.price}<span>${plan.price > 0 ? '/month' : ''}</span>
+                    </div>
+                    <ul class="features">
+                        ${plan.features.map(feature => `<li>${feature}</li>`).join('')}
+                    </ul>
+                    <button onclick="handlePlanClick('${key}')" class="btn btn-primary plan-button">
+                        ${plan.buttonText}
+                    </button>
+                `;
+                
+                container.appendChild(card);
+            });
+        }
+        
+        function displayFallbackPlans() {
+            const container = document.getElementById('pricingPlans');
+            container.innerHTML = `
+                <div class="pricing-card">
+                    <h3 class="plan-name">Free</h3>
+                    <div class="price">$0</div>
+                    <ul class="features">
+                        <li>AI Content Analysis (100 requests/month)</li>
+                        <li>Basic Relationship Mapping</li>
+                        <li>1 API Key</li>
+                        <li>Community Support</li>
+                    </ul>
+                    <a href="/dashboard" class="btn btn-primary plan-button">Get Started Free</a>
+                </div>
+                
+                <div class="pricing-card popular">
+                    <div class="popular-badge">MOST POPULAR</div>
+                    <h3 class="plan-name">Professional</h3>
+                    <div class="price">$99<span>/month</span></div>
+                    <ul class="features">
+                        <li>10,000 AI requests/month</li>
+                        <li>Predictive Workflow Automation</li>
+                        <li>10 API Keys</li>
+                        <li>Priority Support</li>
+                        <li>Unlimited data retention</li>
+                        <li>Advanced Analytics</li>
+                    </ul>
+                    <button onclick="handlePlanClick('pro')" class="btn btn-primary plan-button">
+                        Start 14-Day Free Trial
+                    </button>
+                </div>
+                
+                <div class="pricing-card">
+                    <h3 class="plan-name">Enterprise</h3>
+                    <div class="price">$299<span>/month</span></div>
+                    <ul class="features">
+                        <li>Unlimited AI requests</li>
+                        <li>Dedicated AI Models</li>
+                        <li>Unlimited API Keys</li>
+                        <li>24/7 Phone Support</li>
+                        <li>SLA 99.9%</li>
+                        <li>White-label Solution</li>
+                    </ul>
+                    <button onclick="handlePlanClick('enterprise')" class="btn btn-primary plan-button">
+                        Contact Sales
+                    </button>
+                </div>
+            `;
+        }
+        
+        // Handle plan selection
+        async function handlePlanClick(plan) {
+            if (plan === 'free') {
+                window.location.href = '/dashboard';
+                return;
+            }
+            
+            if (plan === 'enterprise') {
+                window.location.href = '/contact';
+                return;
+            }
+            
+            // For paid plans, get user info and create checkout
+            const name = prompt('Enter your name:');
+            if (!name) return;
+            
+            const email = prompt('Enter your email:');
+            if (!email) return;
+            
+            if (!validateEmail(email)) {
+                alert('Please enter a valid email address');
+                return;
+            }
+            
+            try {
+                const response = await fetch('/api/create-checkout-session', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ plan, email, name })
+                });
+                
+                const data = await response.json();
+                
+                if (data.success) {
+                    // Redirect to Stripe Checkout
+                    const result = await stripe.redirectToCheckout({
+                        sessionId: data.sessionId
+                    });
+                    
+                    if (result.error) {
+                        alert('Payment error: ' + result.error.message);
+                    }
+                } else {
+                    alert('Error: ' + (data.error || 'Failed to create checkout session'));
+                }
+            } catch (error) {
+                alert('Network error. Please try again.');
+            }
+        }
+        
+        function validateEmail(email) {
+            return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+        }
+        
+        // Load plans on page load
+        loadPlans();
+    </script>
+</body>
+</html>

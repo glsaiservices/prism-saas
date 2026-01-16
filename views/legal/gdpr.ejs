@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GDPR Compliance | PRISM</title>
+    <style>
+        :root {
+            --primary: #0066FF;
+            --accent: #00D4AA;
+            --dark: #1A1A2E;
+            --gray: #64748B;
+        }
+        
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; line-height: 1.6; color: var(--dark); background: white; }
+        .container { max-width: 800px; margin: 0 auto; padding: 0 2rem; }
+        
+        .navbar {
+            background: white;
+            border-bottom: 1px solid #e2e8f0;
+            padding: 1.5rem 0;
+        }
+        .nav-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: var(--primary);
+            text-decoration: none;
+        }
+        
+        .gdpr-content {
+            padding: 80px 0 100px;
+        }
+        .gdpr-header {
+            margin-bottom: 3rem;
+        }
+        .gdpr-header h1 {
+            font-size: 2.5rem;
+            font-weight: 800;
+            margin-bottom: 1rem;
+        }
+        .gdpr-header p {
+            color: var(--gray);
+            font-size: 1.1rem;
+        }
+        
+        .compliance-badge {
+            display: inline-flex;
+            align-items: center;
+            background: #f0f9ff;
+            color: var(--primary);
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            margin-right: 0.5rem;
+            margin-bottom: 0.5rem;
+        }
+        .compliance-badge::before {
+            content: '✓';
+            margin-right: 0.5rem;
+            font-weight: bold;
+        }
+        
+        .section {
+            margin-bottom: 3rem;
+        }
+        .section h2 {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            color: var(--dark);
+        }
+        .section p {
+            margin-bottom: 1rem;
+            color: var(--gray);
+        }
+        .section ul {
+            margin-left: 1.5rem;
+            margin-bottom: 1rem;
+            color: var(--gray);
+        }
+        
+        .right-card {
+            background: #f8fafc;
+            border-radius: 12px;
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+            border: 2px solid var(--accent);
+        }
+        .right-card h3 {
+            color: var(--dark);
+            margin-bottom: 0.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        footer {
+            text-align: center;
+            padding: 2rem 0;
+            color: var(--gray);
+            border-top: 1px solid #e2e8f0;
+        }
+        
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            padding: 0.75rem 1.5rem;
+            background: var(--primary);
+            color: white;
+            text-decoration: none;
+            border-radius: 10px;
+            font-weight: 600;
+        }
+        
+        .data-flow {
+            background: #f0f9ff;
+            border-radius: 12px;
+            padding: 1.5rem;
+            margin: 2rem 0;
+        }
+        .data-flow h3 {
+            color: var(--primary);
+            margin-bottom: 1rem;
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="container">
+            <div class="nav-content">
+                <a href="/" class="logo">PRISM</a>
+                <a href="/" class="btn">← Back to Home</a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="gdpr-content">
+        <div class="container">
+            <div class="gdpr-header">
+                <h1>GDPR Compliance</h1>
+                <p>PRISM is fully compliant with the General Data Protection Regulation (GDPR)</p>
+                <div style="margin-top: 1rem;">
+                    <span class="compliance-badge">GDPR Compliant</span>
+                    <span class="compliance-badge">Data Protection Officer</span>
+                    <span class="compliance-badge">Privacy by Design</span>
+                    <span class="compliance-badge">EU Data Processing</span>
+                </div>
+            </div>
+            
+            <div class="section">
+                <h2>Our GDPR Commitment</h2>
+                <p>The General Data Protection Regulation (GDPR) is a comprehensive data protection law that came into effect on May 25, 2018. PRISM is fully committed to GDPR compliance and protecting the privacy rights of EU data subjects.</p>
+                
+                <div class="data-flow">
+                    <h3>📊 Data Processing Information</h3>
+                    <p><strong>Data Controller:</strong> PRISM AI Inc.</p>
+                    <p><strong>Data Protection Officer:</strong> dpo@prism.com</p>
+                    <p><strong>EU Representative:</strong> PRISM EU Ltd, Dublin, Ireland</p>
+                    <p><strong>Data Processing Locations:</strong> EU (Frankfurt), US (Virginia)</p>
+                </div>
+            </div>
+            
+            <div class="section">
+                <h2>Your GDPR Rights</h2>
+                <p>Under GDPR, you have the following rights regarding your personal data:</p>
+                
+                <div class="right-card">
+                    <h3>👁️ Right to Access</h3>
+                    <p>You have the right to obtain confirmation about whether we process your personal data and access to that data.</p>
+                    <p><strong>How to exercise:</strong> Request your data through account settings or email privacy@prism.com</p>
+                </div>
+                
+                <div class="right-card">
+                    <h3>✏️ Right to Rectification</h3>
+                    <p>You have the right to have inaccurate personal data corrected and incomplete data completed.</p>
+                    <p><strong>How to exercise:</strong> Update your profile information in account settings</p>
+                </div>
+                
+                <div class="right-card">
+                    <h3>🗑️ Right to Erasure (Right to be Forgotten)</h3>
+                    <p>You have the right to have your personal data erased under certain circumstances.</p>
+                    <p><strong>How to exercise:</strong> Delete your account in settings or request deletion via email</p>
+                </div>
+                
+                <div class="right-card">
+                    <h3>⏸️ Right to Restrict Processing</h3>
+                    <p>You have the right to restrict the processing of your personal data under certain conditions.</p>
+                </div>
+                
+                <div class="right-card">
+                    <h3>📥 Right to Data Portability</h3>
+                    <p>You have the right to receive your personal data in a structured, commonly used format.</p>
+                    <p><strong>How to exercise:</strong> Export your data through account settings</p>
+                </div>
+                
+                <div class="right-card">
+                    <h3>✋ Right to Object</h3>
+                    <p>You have the right to object to processing of your personal data for direct marketing or legitimate interests.</p>
+                </div>
+            </div>
+            
+            <div class="section">
+                <h2>Data Processing Agreements</h2>
+                <p>We offer Data Processing Agreements (DPAs) to all customers. Our DPA includes:</p>
+                <ul>
+                    <li>Standard Contractual Clauses (SCCs) for international transfers</li>
+                    <li>Technical and organizational security measures</li>
+                    <li>Data breach notification procedures</li>
+                    <li>Subprocessor transparency and controls</li>
+                    <li>Assistance with data subject requests</li>
+                </ul>
+                <p><strong>To request a DPA:</strong> Email legal@prism.com with your account information.</p>
+            </div>
+            
+            <div class="section">
+                <h2>Data Transfers</h2>
+                <p>PRISM uses EU-based data centers as the primary processing location for EU customers. When data is transferred outside the EU, we ensure adequate safeguards:</p>
+                <ul>
+                    <li>EU-U.S. Data Privacy Framework certification</li>
+                    <li>Standard Contractual Clauses (SCCs)</li>
+                    <li>Binding Corporate Rules (BCRs) where applicable</li>
+                    <li>Data localization options available</li>
+                </ul>
+            </div>
+            
+            <div class="section">
+                <h2>Security Measures</h2>
+                <p>We implement appropriate technical and organizational measures to ensure a level of security appropriate to the risk:</p>
+                <ul>
+                    <li>Pseudonymization and encryption of personal data</li>
+                    <li>Regular testing and evaluation of security measures</li>
+                    <li>Confidentiality commitments from all personnel</li>
+                    <li>Incident response and breach notification procedures</li>
+                    <li>Regular data protection impact assessments</li>
+                </ul>
+            </div>
+            
+            <div class="section">
+                <h2>Contact Information</h2>
+                <p>For GDPR-related inquiries or to exercise your rights:</p>
+                <p><strong>Data Protection Officer:</strong> <a href="mailto:dpo@prism.com" style="color: var(--primary);">dpo@prism.com</a></p>
+                <p><strong>EU Representative:</strong> PRISM EU Ltd, 10 Hanover Quay, Dublin 2, Ireland</p>
+                <p><strong>Supervisory Authority:</strong> <a href="https://www.dataprotection.ie/" style="color: var(--primary);">Irish Data Protection Commission</a></p>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2024 PRISM. All rights reserved.</p>
+            <p style="margin-top: 1rem;">
+                <a href="/legal/privacy" style="color: var(--primary); margin: 0 0.5rem;">Privacy Policy</a> |
+                <a href="/legal/terms" style="color: var(--primary); margin: 0 0.5rem;">Terms of Service</a> |
+                <a href="/legal/security" style="color: var(--primary); margin: 0 0.5rem;">Security</a> |
+                <a href="/legal/gdpr" style="color: var(--primary); margin: 0 0.5rem;">GDPR</a>
+            </p>
+        </div>
+    </footer>
+</body>
+</html>

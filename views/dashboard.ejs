@@ -1,0 +1,780 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title><%= title %> | PRISM</title>
+    <style>
+        :root {
+            --primary: #0066FF;
+            --primary-dark: #0052D4;
+            --secondary: #7B61FF;
+            --accent: #00D4AA;
+            --dark: #1A1A2E;
+            --light: #F8FAFC;
+            --gray: #64748B;
+        }
+        
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; background: #f5f7fa; color: var(--dark); }
+        
+        /* Dashboard Layout */
+        .dashboard-container {
+            display: flex;
+            min-height: 100vh;
+        }
+        
+        /* Sidebar */
+        .sidebar {
+            width: 280px;
+            background: white;
+            border-right: 1px solid #e2e8f0;
+            padding: 2rem 1.5rem;
+            position: fixed;
+            height: 100vh;
+            overflow-y: auto;
+        }
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: var(--primary);
+            margin-bottom: 3rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        .logo-dot {
+            width: 8px;
+            height: 8px;
+            background: var(--accent);
+            border-radius: 50%;
+        }
+        .nav-section {
+            margin-bottom: 2rem;
+        }
+        .nav-title {
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            color: var(--gray);
+            margin-bottom: 1rem;
+            font-weight: 600;
+        }
+        .nav-item {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            padding: 0.75rem 1rem;
+            color: var(--dark);
+            text-decoration: none;
+            border-radius: 8px;
+            margin-bottom: 0.5rem;
+            transition: all 0.2s;
+            font-weight: 500;
+        }
+        .nav-item:hover {
+            background: #f1f5f9;
+            color: var(--primary);
+        }
+        .nav-item.active {
+            background: var(--primary);
+            color: white;
+        }
+        .nav-icon {
+            font-size: 1.1rem;
+        }
+        
+        /* Main Content */
+        .main-content {
+            flex: 1;
+            margin-left: 280px;
+            padding: 2rem 3rem;
+        }
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 3rem;
+        }
+        .header h1 {
+            font-size: 2rem;
+            font-weight: 700;
+        }
+        .user-badge {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            background: white;
+            padding: 0.75rem 1.5rem;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        }
+        .plan-badge {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            padding: 0.25rem 1rem;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+        
+        /* Dashboard Grid */
+        .dashboard-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+        
+        /* Cards */
+        .card {
+            background: white;
+            border-radius: 16px;
+            padding: 2rem;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+            border: 1px solid rgba(0,0,0,0.05);
+        }
+        .card-title {
+            font-size: 1.25rem;
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+            color: var(--dark);
+        }
+        
+        /* Buttons */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0.75rem 1.5rem;
+            border-radius: 10px;
+            font-weight: 600;
+            text-decoration: none;
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 0.95rem;
+            gap: 0.5rem;
+        }
+        .btn-primary {
+            background: var(--primary);
+            color: white;
+        }
+        .btn-primary:hover {
+            background: var(--primary-dark);
+            transform: translateY(-2px);
+        }
+        .btn-secondary {
+            background: #f1f5f9;
+            color: var(--dark);
+        }
+        .btn-secondary:hover {
+            background: #e2e8f0;
+        }
+        .btn-success {
+            background: var(--accent);
+            color: white;
+        }
+        .btn-group {
+            display: flex;
+            gap: 0.75rem;
+            margin-top: 1rem;
+        }
+        
+        /* API Key Display */
+        .api-key-container {
+            background: #f8fafc;
+            border: 2px dashed #cbd5e1;
+            border-radius: 10px;
+            padding: 1.5rem;
+            margin: 1.5rem 0;
+            position: relative;
+        }
+        .api-key {
+            font-family: 'Courier New', monospace;
+            font-size: 0.95rem;
+            color: var(--dark);
+            word-break: break-all;
+            padding-right: 120px;
+        }
+        .copy-btn {
+            position: absolute;
+            right: 1.5rem;
+            top: 50%;
+            transform: translateY(-50%);
+        }
+        
+        /* Feature Boxes */
+        .feature-box {
+            background: linear-gradient(135deg, #f8fafc, #f1f5f9);
+            border-radius: 12px;
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+            border: 1px solid #e2e8f0;
+        }
+        .feature-box h3 {
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+            color: var(--dark);
+        }
+        .feature-box p {
+            color: var(--gray);
+            margin-bottom: 1rem;
+            font-size: 0.95rem;
+        }
+        
+        /* Text Areas */
+        textarea {
+            width: 100%;
+            padding: 1rem;
+            border: 2px solid #e2e8f0;
+            border-radius: 10px;
+            font-family: inherit;
+            font-size: 0.95rem;
+            resize: vertical;
+            margin-bottom: 1rem;
+            transition: border-color 0.3s;
+        }
+        textarea:focus {
+            outline: none;
+            border-color: var(--primary);
+        }
+        
+        /* Results */
+        .results {
+            background: #f8fafc;
+            border-radius: 10px;
+            padding: 1.5rem;
+            margin-top: 1rem;
+            display: none;
+        }
+        .results.show {
+            display: block;
+            animation: fadeIn 0.3s ease;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .sidebar { width: 240px; }
+            .main-content { margin-left: 240px; padding: 1.5rem; }
+        }
+        @media (max-width: 768px) {
+            .dashboard-container { flex-direction: column; }
+            .sidebar { width: 100%; height: auto; position: static; }
+            .main-content { margin-left: 0; }
+            .dashboard-grid { grid-template-columns: 1fr; }
+            .header { flex-direction: column; align-items: flex-start; gap: 1rem; }
+        }
+    </style>
+</head>
+<body>
+    <div class="dashboard-container">
+        <!-- Sidebar -->
+        <div class="sidebar">
+            <a href="/" class="logo">
+                <span>PRISM</span>
+                <div class="logo-dot"></div>
+            </a>
+            
+            <div class="nav-section">
+                <div class="nav-title">Main</div>
+                <a href="/dashboard" class="nav-item active">
+                    <span class="nav-icon">📊</span>
+                    <span>Dashboard</span>
+                </a>
+                <a href="/dashboard#ai-tools" class="nav-item">
+                    <span class="nav-icon">🤖</span>
+                    <span>AI Tools</span>
+                </a>
+                <a href="/dashboard#api" class="nav-item">
+                    <span class="nav-icon">🔑</span>
+                    <span>API Keys</span>
+                </a>
+                <a href="/pricing" class="nav-item">
+                    <span class="nav-icon">💳</span>
+                    <span>Subscription</span>
+                </a>
+            </div>
+            
+            <div class="nav-section">
+                <div class="nav-title">Account</div>
+                <a href="/api/docs" class="nav-item">
+                    <span class="nav-icon">📚</span>
+                    <span>API Docs</span>
+                </a>
+                <a href="/contact" class="nav-item">
+                    <span class="nav-icon">✉️</span>
+                    <span>Contact Support</span>
+                </a>
+                <a href="/" class="nav-item">
+                    <span class="nav-icon">🏠</span>
+                    <span>Back to Home</span>
+                </a>
+            </div>
+            
+            <div style="margin-top: 3rem; padding-top: 2rem; border-top: 1px solid #e2e8f0;">
+                <div style="font-size: 0.85rem; color: var(--gray); margin-bottom: 0.5rem;">Contact:</div>
+                <a href="mailto:<%= contactEmail %>" style="color: var(--primary); text-decoration: none; font-weight: 500;">
+                    📧 <%= contactEmail %>
+                </a>
+            </div>
+        </div>
+        
+        <!-- Main Content -->
+        <div class="main-content">
+            <!-- Header -->
+            <div class="header">
+                <h1>Welcome to PRISM Dashboard</h1>
+                <div class="user-badge">
+                    <span>Demo User</span>
+                    <div class="plan-badge"><%= user.subscription.plan.toUpperCase() %> PLAN</div>
+                </div>
+            </div>
+            
+            <!-- API Key Section -->
+            <div class="card" id="api">
+                <h2 class="card-title">🔑 Your API Key</h2>
+                <p style="color: var(--gray); margin-bottom: 1rem;">Use this key to access PRISM AI features via API:</p>
+                
+                <div class="api-key-container">
+                    <div class="api-key" id="apiKeyDisplay">prism_demo_<span id="apiKeyRandom"></span></div>
+                    <button onclick="copyApiKey()" class="btn btn-primary copy-btn">
+                        📋 Copy Key
+                    </button>
+                </div>
+                
+                <div class="btn-group">
+                    <button onclick="generateNewApiKey()" class="btn btn-primary">
+                        🔄 Generate New Key
+                    </button>
+                    <button onclick="testApiKey()" class="btn btn-secondary">
+                        🧪 Test API Key
+                    </button>
+                </div>
+                
+                <div class="results" id="apiResults"></div>
+            </div>
+            
+            <!-- AI Tools Section -->
+            <div class="dashboard-grid" id="ai-tools">
+                <!-- Content Analysis -->
+                <div class="card">
+                    <h2 class="card-title">📝 Content Intelligence</h2>
+                    <div class="feature-box">
+                        <h3>Analyze Text Content</h3>
+                        <p>Get sentiment analysis, keyword extraction, and readability scores.</p>
+                        <textarea id="contentInput" rows="4" placeholder="Paste your text here...">PRISM is an amazing AI platform that transforms how businesses analyze their data. The insights we've gained have helped us increase efficiency by 40% and improve decision-making across all departments.</textarea>
+                        <button onclick="analyzeContent()" class="btn btn-primary" style="width: 100%;">
+                            🔍 Analyze Content
+                        </button>
+                        <div class="results" id="contentResults">
+                <!-- Business Intelligence Dashboard Generator -->
+                <div class="card">
+                    <h2 class="card-title">📊 Dashboard Generator</h2>
+                    <div class="feature-box">
+                        <h3>Create Custom Business Dashboards</h3>
+                        <p>Generate intelligent dashboards with metrics, insights, and recommendations.</p>
+                        <button onclick="generateDashboard()" class="btn btn-primary" style="width: 100%; margin-top: 1rem;">
+                            🚀 Generate Dashboard
+                        </button>
+                        <div class="results" id="dashboardResults"></div>
+                    </div>
+                </div>
+                
+                <!-- Predictive Analytics Engine -->
+                <div class="card">
+                    <h2 class="card-title">🔮 Predictive Analytics</h2>
+                    <div class="feature-box">
+                        <h3>Forecast Future Trends</h3>
+                        <p>Use AI to predict business metrics and get actionable insights.</p>
+                        <button onclick="runPredictiveAnalytics()" class="btn btn-primary" style="width: 100%; margin-top: 1rem;">
+                            🔮 Run Predictions
+                        </button>
+                        <div class="results" id="predictionResults"></div>
+                    </div>
+                </div>
+</div>
+                    </div>
+                </div>
+                
+                <!-- Relationship Mapping -->
+                <div class="card">
+                    <h2 class="card-title">🔗 Data Relationship Mapper</h2>
+                    <div class="feature-box">
+                        <h3>Discover Dataset Connections</h3>
+                        <p>Find hidden relationships between your data sources with AI.</p>
+                        <button onclick="mapRelationships()" class="btn btn-primary" style="width: 100%;">
+                            🧠 Map Relationships
+                        </button>
+                        <div class="results" id="relationshipResults"></div>
+                    </div>
+                </div>
+                
+                <!-- Document Processing -->
+                <div class="card">
+                    <h2 class="card-title">📄 Smart Document Processing</h2>
+                    <div class="feature-box">
+                        <h3>Process & Analyze Documents</h3>
+                        <p>Extract insights and suggested actions from any document.</p>
+                        <button onclick="processDocument()" class="btn btn-primary" style="width: 100%;">
+                            ⚡ Process Document
+                        </button>
+                        <div class="results" id="documentResults"></div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Subscription & Usage -->
+            <div class="card">
+                <h2 class="card-title">💳 Subscription & Usage</h2>
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 2rem; margin-top: 1.5rem;">
+                    <div class="feature-box">
+                        <h3>Current Plan</h3>
+                        <p style="font-size: 1.5rem; font-weight: 700; color: var(--primary);">
+                            <%= user.subscription.plan.toUpperCase() %>
+                        </p>
+                        <p>Active • Auto-renewing</p>
+                    </div>
+                    <div class="feature-box">
+                        <h3>API Usage</h3>
+                        <p style="font-size: 1.5rem; font-weight: 700; color: var(--accent);">
+                            127 / Unlimited
+                        </p>
+                        <p>Calls this month</p>
+                    </div>
+                    <div class="feature-box">
+                        <h3>Actions</h3>
+                        <div style="display: flex; flex-direction: column; gap: 0.75rem; margin-top: 1rem;">
+                            <a href="/pricing" class="btn btn-primary">
+                                💎 Upgrade Plan
+                            </a>
+                            <button onclick="contactSupport()" class="btn btn-secondary">
+                                💬 Contact Support
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Generate random API key on load
+        function generateRandomKey() {
+            const chars = 'abcdefghijklmnopqrstuvwxyz0123456789';
+            let result = '';
+            for (let i = 0; i < 24; i++) {
+                result += chars.charAt(Math.floor(Math.random() * chars.length));
+            }
+            return result;
+        }
+        
+        // Initialize
+        let currentApiKey = 'prism_demo_' + generateRandomKey();
+        document.getElementById('apiKeyRandom').textContent = currentApiKey.split('_').pop();
+        
+        // Copy API Key
+        function copyApiKey() {
+            navigator.clipboard.writeText(currentApiKey)
+                .then(() => {
+                    showResult('apiResults', '✅ API key copied to clipboard!', 'success');
+                })
+                .catch(err => {
+                    showResult('apiResults', '❌ Failed to copy API key', 'error');
+                });
+        }
+        
+        // Generate new API key
+        function generateNewApiKey() {
+            if (confirm('Generate new API key? The old one will be invalidated.')) {
+                currentApiKey = 'prism_demo_' + generateRandomKey();
+                document.getElementById('apiKeyRandom').textContent = currentApiKey.split('_').pop();
+                showResult('apiResults', '✅ New API key generated successfully!', 'success');
+            }
+        }
+        
+        // Test API key
+        async function testApiKey() {
+            showResult('apiResults', '🔄 Testing API connection...', 'info');
+            
+            try {
+                const response = await fetch('/api/test');
+                const data = await response.json();
+                
+                if (data.success) {
+                    showResult('apiResults', `✅ API Connected Successfully!<br><br>Version: ${data.version}<br>Status: ${data.status}<br>Message: ${data.message}`, 'success');
+                } else {
+                    showResult('apiResults', '❌ API test failed', 'error');
+                }
+            } catch (error) {
+                showResult('apiResults', '❌ Network error. Please check connection.', 'error');
+            }
+        }
+        
+        // Analyze content
+        async function analyzeContent() {
+            const text = document.getElementById('contentInput').value.trim();
+            if (!text) {
+                alert('Please enter some text to analyze');
+                return;
+            }
+            
+            showResult('contentResults', '🔄 Analyzing content...', 'info');
+            
+            try {
+                const response = await fetch('/api/ai/analyze-content', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'X-API-Key': currentApiKey
+                    },
+                    body: JSON.stringify({ text: text })
+                });
+                
+                const data = await response.json();
+                
+                if (data.success) {
+                    const analysis = data.analysis;
+                    const html = `
+                        <h4>📊 Analysis Results:</h4>
+                        <p><strong>Sentiment:</strong> ${analysis.sentiment.label} (${analysis.sentiment.score.toFixed(2)})</p>
+                        <p><strong>Readability:</strong> ${analysis.readability.level} (${analysis.readability.score}/100)</p>
+                        <p><strong>Statistics:</strong> ${analysis.statistics.words} words, ${analysis.statistics.sentences} sentences</p>
+                        <p><strong>Reading Time:</strong> ${analysis.statistics.readingTime} minutes</p>
+                        <p><strong>Top Keywords:</strong> ${analysis.keywords.slice(0, 3).map(k => k.word).join(', ')}</p>
+                    `;
+                    showResult('contentResults', html, 'success');
+                } else {
+                    showResult('contentResults', `❌ Analysis failed: ${data.error}`, 'error');
+                }
+            } catch (error) {
+                showResult('contentResults', '❌ Network error. Please try again.', 'error');
+            }
+        }
+        
+        // Map relationships
+        async function mapRelationships() {
+            showResult('relationshipResults', '🔄 Discovering relationships...', 'info');
+            
+            try {
+                const response = await fetch('/api/ai/map-relationships', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'X-API-Key': currentApiKey
+                    },
+                    body: JSON.stringify({
+                        datasets: [
+                            { name: 'Sales Data', fields: ['revenue', 'customers', 'products'] },
+                            { name: 'Marketing Data', fields: ['campaigns', 'leads', 'conversions'] },
+                            { name: 'Support Tickets', fields: ['issues', 'resolution_time', 'satisfaction'] }
+                        ]
+                    })
+                });
+                
+                const data = await response.json();
+                
+                if (data.success && data.relationships.length > 0) {
+                    const rel = data.relationships[0];
+                    const html = `
+                        <h4>🔗 Top Relationship Found:</h4>
+                        <p><strong>${rel.sourceA}</strong> ↔ <strong>${rel.sourceB}</strong></p>
+                        <p><strong>Similarity:</strong> ${(rel.similarity * 100).toFixed(1)}% confidence</p>
+                        <p><strong>Type:</strong> ${rel.type}</p>
+                        <p><strong>Suggested:</strong> ${rel.suggestedAction}</p>
+                        <p><em>Found ${data.totalRelationships} relationships total</em></p>
+                    `;
+                    showResult('relationshipResults', html, 'success');
+                } else {
+                    showResult('relationshipResults', '❌ No significant relationships found', 'error');
+                }
+            } catch (error) {
+                showResult('relationshipResults', '❌ Analysis failed. Please try again.', 'error');
+            }
+        }
+        
+        // Process document
+        async function processDocument() {
+            showResult('documentResults', '🔄 Processing document...', 'info');
+            
+            try {
+                const response = await fetch('/api/ai/process-document', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'X-API-Key': currentApiKey
+                    },
+                    body: JSON.stringify({
+                        document: {
+                            text: `Quarterly Business Report - Q4 2024
+
+Executive Summary:
+Our Q4 performance exceeded expectations with 34% revenue growth compared to Q3.
+The new AI-powered analytics platform helped identify $2.1M in cost savings.
+Customer satisfaction reached an all-time high of 94%.
+
+Key Metrics:
+- Total Revenue: $8.7M
+- New Customers: 2,150
+- Customer Retention: 91%
+- Operational Efficiency: +40%
+
+Recommendations:
+1. Expand AI implementation to marketing department
+2. Increase investment in customer success team
+3. Launch European market expansion in Q1 2025
+
+Contact: sales@company.com | Phone: (555) 123-4567`
+                        }
+                    })
+                });
+                
+                const data = await response.json();
+                
+                if (data.success) {
+                    const doc = data.document;
+                    const html = `
+                        <h4>📄 Document Processed:</h4>
+                        <p><strong>Type:</strong> ${doc.metadata.type || 'Business Report'}</p>
+                        <p><strong>Summary:</strong> ${doc.summary}</p>
+                        <p><strong>Key Points:</strong></p>
+                        <ul style="margin-left: 1.5rem; margin-bottom: 1rem;">
+                            ${doc.keyPoints.map(point => `<li>${point}</li>`).join('')}
+                        </ul>
+                        <p><strong>Suggested Actions:</strong> ${doc.suggestedActions.slice(0, 3).join(', ')}</p>
+                    `;
+                    showResult('documentResults', html, 'success');
+                } else {
+                    showResult('documentResults', `❌ Processing failed: ${data.error}`, 'error');
+                }
+            } catch (error) {
+                showResult('documentResults', '❌ Network error. Please try again.', 'error');
+            }
+        }
+        
+        // Contact support
+        function contactSupport() {
+            window.location.href = '/contact';
+        }
+        
+        // Helper function to show results
+        function showResult(elementId, message, type) {
+            const element = document.getElementById(elementId);
+            element.innerHTML = message;
+            element.className = 'results show';
+            
+            // Scroll to result
+            element.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }
+        
+        // Initialize on load
+        window.addEventListener('load', () => {
+            console.log('PRISM Dashboard loaded successfully');
+            
+            // Test API on load
+            fetch('/api/test')
+                .then(response => response.json())
+                .then(data => {
+                    if (data.success) {
+                        console.log('✅ Backend API is working:', data.message);
+                    }
+                })
+                .catch(err => {
+                    console.error('❌ Backend API connection failed');
+                });
+        });
+    
+        // Dashboard Generator
+        async function generateDashboard() {
+            showResult('dashboardResults', '🔄 Generating business dashboard...', 'info');
+            
+            try {
+                const response = await fetch('/api/ai/generate-dashboard', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        metrics: ['Revenue', 'Growth Rate', 'Customer Satisfaction', 'Operational Efficiency', 'Market Share'],
+                        timeframe: 'monthly',
+                        businessType: 'SaaS'
+                    })
+                });
+                
+                const data = await response.json();
+                
+                if (data.success) {
+                    const html = `
+                        <h4>📊 Generated Business Dashboard:</h4>
+                        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 1rem; margin: 1rem 0;">
+                            ${data.dashboard.widgets.map(widget => `
+                                <div style="background: #f8fafc; padding: 1rem; border-radius: 8px; text-align: center;">
+                                    <div style="font-size: 0.9rem; color: #666;">${widget.title}</div>
+                                    <div style="font-size: 1.5rem; font-weight: 700; color: var(--primary);">
+                                        ${widget.value}${widget.unit}
+                                    </div>
+                                    <div style="color: ${widget.trend === 'up' ? 'var(--accent)' : '#ff6b6b'};">
+                                        ${widget.icon} ${widget.change}
+                                    </div>
+                                </div>
+                            `).join('')}
+                        </div>
+                        <p><strong>Insights:</strong> ${data.dashboard.insights[0]}</p>
+                        <p><strong>Export as:</strong> ${data.exportFormats.join(', ')}</p>
+                    `;
+                    showResult('dashboardResults', html, 'success');
+                }
+            } catch (error) {
+                showResult('dashboardResults', '❌ Failed to generate dashboard.', 'error');
+            }
+        }
+        
+        // Predictive Analytics
+        async function runPredictiveAnalytics() {
+            showResult('predictionResults', '🔮 Running predictive analytics...', 'info');
+            
+            try {
+                // Generate sample time series data
+                const sampleData = [];
+                let value = 100;
+                for (let i = 0; i < 30; i++) {
+                    value = value * (1 + (Math.random() * 0.1 - 0.03));
+                    sampleData.push(parseFloat(value.toFixed(2)));
+                }
+                
+                const response = await fetch('/api/ai/predictive-analytics', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        data: sampleData,
+                        forecastPeriod: 30,
+                        confidenceLevel: 0.95
+                    })
+                });
+                
+                const data = await response.json();
+                
+                if (data.success) {
+                    const firstPred = data.predictions[0];
+                    const lastPred = data.predictions[data.predictions.length - 1];
+                    const html = `
+                        <h4>🔮 Predictive Analytics Results:</h4>
+                        <p><strong>Algorithm:</strong> ${data.summary.algorithm}</p>
+                        <p><strong>Accuracy:</strong> ${data.summary.accuracy}</p>
+                        <p><strong>Current Value:</strong> ${data.summary.currentValue}</p>
+                        <p><strong>30-Day Forecast:</strong> ${lastPred.value} (expected growth: ${data.summary.expectedGrowth}%)</p>
+                        <p><strong>Confidence:</strong> ${(data.summary.confidenceLevel * 100).toFixed(1)}%</p>
+                        <p><strong>Recommended:</strong> ${data.visualization.recommendedAction}</p>
+                    `;
+                    showResult('predictionResults', html, 'success');
+                }
+            } catch (error) {
+                showResult('predictionResults', '❌ Predictive analytics failed.', 'error');
+            }
+        }
+</script>
+</body>
+</html>

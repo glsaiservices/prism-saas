@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title><%= title %> | PRISM</title>
+    <style>
+        :root {
+            --primary: #0066FF;
+            --dark: #1A1A2E;
+            --gray: #64748B;
+        }
+        
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, monospace; background: white; color: var(--dark); }
+        .container { max-width: 1000px; margin: 0 auto; padding: 0 2rem; }
+        
+        .navbar {
+            background: white;
+            border-bottom: 1px solid #e2e8f0;
+            padding: 1.5rem 0;
+        }
+        .nav-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: var(--primary);
+            text-decoration: none;
+        }
+        
+        .docs-header {
+            padding: 100px 0 60px;
+        }
+        .docs-header h1 {
+            font-size: 3rem;
+            font-weight: 800;
+            margin-bottom: 1rem;
+        }
+        
+        .docs-content {
+            padding-bottom: 100px;
+        }
+        .endpoint {
+            background: #f8fafc;
+            border-radius: 12px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            border-left: 4px solid var(--primary);
+        }
+        .method {
+            display: inline-block;
+            padding: 0.25rem 1rem;
+            background: var(--primary);
+            color: white;
+            border-radius: 6px;
+            font-weight: 600;
+            margin-right: 1rem;
+        }
+        .url {
+            font-family: monospace;
+            font-size: 1.1rem;
+            color: var(--dark);
+        }
+        .code-block {
+            background: #1A1A2E;
+            color: #fff;
+            padding: 1.5rem;
+            border-radius: 8px;
+            margin: 1rem 0;
+            overflow-x: auto;
+            font-family: 'Courier New', monospace;
+            font-size: 0.9rem;
+        }
+        
+        footer {
+            text-align: center;
+            padding: 2rem 0;
+            color: var(--gray);
+            border-top: 1px solid #e2e8f0;
+        }
+        
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            padding: 0.75rem 1.75rem;
+            background: var(--primary);
+            color: white;
+            text-decoration: none;
+            border-radius: 10px;
+            font-weight: 600;
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="container">
+            <div class="nav-content">
+                <a href="/" class="logo">PRISM API</a>
+                <a href="/dashboard" class="btn">← Back to Dashboard</a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="docs-header">
+        <div class="container">
+            <h1>API Documentation</h1>
+            <p style="color: var(--gray); font-size: 1.25rem;">Complete guide to PRISM API endpoints</p>
+        </div>
+    </div>
+
+    <div class="container">
+        <div class="docs-content">
+            <div class="endpoint">
+                <div style="margin-bottom: 1.5rem;">
+                    <span class="method">GET</span>
+                    <span class="url">/api/test</span>
+                </div>
+                <p>Test API connectivity</p>
+                <div class="code-block">
+curl -X GET https://api.prism.com/test
+                </div>
+            </div>
+            
+            <div class="endpoint">
+                <div style="margin-bottom: 1.5rem;">
+                    <span class="method">POST</span>
+                    <span class="url">/api/ai/analyze-content</span>
+                </div>
+                <p>Analyze text content with AI</p>
+                <div class="code-block">
+curl -X POST https://api.prism.com/ai/analyze-content \
+  -H "X-API-Key: YOUR_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "text": "Your text to analyze here..."
+  }'
+                </div>
+            </div>
+            
+            <div class="endpoint">
+                <div style="margin-bottom: 1.5rem;">
+                    <span class="method">POST</span>
+                    <span class="url">/api/ai/map-relationships</span>
+                </div>
+                <p>Discover relationships between datasets</p>
+                <div class="code-block">
+curl -X POST https://api.prism.com/ai/map-relationships \
+  -H "X-API-Key: YOUR_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "datasets": [
+      { "name": "Sales Data", "fields": [...] },
+      { "name": "Marketing Data", "fields": [...] }
+    ]
+  }'
+                </div>
+            </div>
+            
+            <div class="endpoint">
+                <div style="margin-bottom: 1.5rem;">
+                    <span class="method">POST</span>
+                    <span class="url">/api/ai/process-document</span>
+                </div>
+                <p>Process and analyze documents</p>
+                <div class="code-block">
+curl -X POST https://api.prism.com/ai/process-document \
+  -H "X-API-Key: YOUR_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "document": {
+      "text": "Document content here..."
+    }
+  }'
+                </div>
+            </div>
+            
+            <div style="text-align: center; margin-top: 4rem;">
+                <h2>Need help?</h2>
+                <p style="margin: 1rem 0;">Contact us at: <a href="mailto:<%= contactEmail %>" style="color: var(--primary);"><%= contactEmail %></a></p>
+                <a href="/dashboard" class="btn">Go to Dashboard to Get API Key</a>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2024 PRISM API. All endpoints require authentication.</p>
+        </div>
+    </footer>
+</body>
+</html>
